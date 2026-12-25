@@ -1,4 +1,9 @@
-<p align="center"><img src="svg/icon.svg" alt="LedFx" height="160"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="svg/wide-on-dark.svg">
+    <img src="svg/wide-on-light.svg" alt="LedFx" height="160">
+  </picture>
+</p>
 
 # LedFx's logo and artwork
 
@@ -24,6 +29,10 @@ The names are those in `svg/`.
 | `ring` | <img src="preview/ring-on-light.png" height="96"> | <img src="preview/ring-on-dark.png" height="96"> | The rim alone. |
 | `fx-white` | <img src="preview/fx-white-on-light.png" height="96"> | <img src="preview/fx-white-on-dark.png" height="96"> | The mark alone, for dark backgrounds. |
 | `fx-black` | <img src="preview/fx-black-on-light.png" height="96"> | <img src="preview/fx-black-on-dark.png" height="96"> | The mark alone, for light backgrounds. |
+| `wide-on-light` | <img src="preview/wide-on-light-on-light.png" height="96"> | <img src="preview/wide-on-light-on-dark.png" height="96"> | The logo with the name, for light backgrounds. |
+| `wide-on-dark` | <img src="preview/wide-on-dark-on-light.png" height="96"> | <img src="preview/wide-on-dark-on-dark.png" height="96"> | The logo with the name, for dark backgrounds. |
+| `banner` | <img src="preview/banner-on-light.png" height="96"> | <img src="preview/banner-on-dark.png" height="96"> | The same on a plate of its own, where only one picture is possible. |
+| `social` | <img src="preview/social-on-light.png" height="96"> | <img src="preview/social-on-dark.png" height="96"> | The picture for a shared link. |
 | `install` | <img src="preview/install-on-light.png" height="96"> | <img src="preview/install-on-dark.png" height="96"> | The Windows installer. |
 | `uninstall` | <img src="preview/uninstall-on-light.png" height="96"> | <img src="preview/uninstall-on-dark.png" height="96"> | The Windows uninstaller. |
 
@@ -34,14 +43,12 @@ The names are those in `svg/`.
 Leave free space round the logo, at least an eighth of its width on each side: no text, no
 other logo, no edge of a page.
 
-[`proposals/`](proposals) has the logo with the name beside it, a banner and a picture for shared links.
-None of them is chosen yet: do not use them.
-
 ## Which file for what
 
 | For | File |
 | --- | --- |
 | A page or a document | `svg/icon.svg`, or `files/icon/icon-*.png` from 16 to 2048 pixels |
+| A README | `svg/wide-on-light.svg` and `svg/wide-on-dark.svg`, or `files/wide/banner.png` |
 | Windows | `files/windows/ledfx.ico` (16, 20, 24, 32, 40, 48, 64, 128, 256), `install.ico`, `uninstall.ico` |
 | Mac | `files/mac/ledfx.icns` (16 to 1024); `menubarTemplate.png` with `@2x` and `@3x` for the menu bar |
 | A tray icon | `files/icon/tray-512.png` |
@@ -49,6 +56,7 @@ None of them is chosen yet: do not use them.
 | iPhone and iPad | `files/web/apple-touch-icon.png` (180, no transparency) |
 | Android and installed web pages | `files/web/icon-192.png`, `icon-512.png`, and `icon-maskable-512.png` with `"purpose": "maskable"` |
 | A store | `files/square/square-512.png`, `square-1024.png` |
+| A shared link, such as a repository's social preview | `files/wide/social-preview.png` (1280 by 640) |
 | A moving logo | `files/animated/animated.svg`; `animated-512.gif` and `animated-64.gif` where an SVG is not possible |
 
 The icons of 16, 20, 24, 32, 40 and 48 pixels are drawings of their own
@@ -59,8 +67,9 @@ make them by shrinking a larger one.
 
 | | |
 | --- | --- |
-| Disc | `#2c2f33` |
-| FX | `#ffffff` |
+| Disc, and the name on light | `#2c2f33` |
+| FX, and the name on dark | `#ffffff` |
+| Plate of the banner and the social preview | `#1b1d20` |
 
 The rainbow, in the middle of the rim, clockwise from the top:
 
@@ -98,17 +107,16 @@ After a change here, copy these.
 | `ledfx_assets/favicon.ico` | `files/web/favicon.ico` |
 | `ledfx_assets/logo.icns` | `files/mac/ledfx.icns` |
 | `ledfx_assets/discord_square.png` | `files/square/square-512.png` |
+| `ledfx_assets/banner.png` | `files/wide/banner.png` |
 | `ledfx_assets/fx_white.png` | `files/mark/fx-white-512x512.png` |
 | `ledfx_assets/fx_black.png` | `files/mark/fx-black-512x512.png` |
-| `ledfx_assets/animated.gif` | `files/animated/animated-512.gif` |
-| `ledfx_assets/discord.gif` | `files/animated/animated-512.gif` |
-| `ledfx_assets/discord_small.gif` | `files/animated/animated-64.gif` |
 | `installer/icons/install_icon.ico` | `files/windows/install.ico` |
 | `installer/icons/install_icon.png` | `files/windows/install-512.png` |
 | `installer/icons/uninstall_icon.ico` | `files/windows/uninstall.ico` |
 | `installer/icons/uninstall_icon.png` | `files/windows/uninstall-512.png` |
-| `docs/_static/small_white_alpha.png` | `files/mark/fx-white-200x125.png` |
-| `docs/_static/small_black_alpha.png` | `files/mark/fx-black-200x125.png` |
+
+`banner.png` has to keep its name: LedFx's pages on PyPI load it from there.
+`animated.gif` is what the GIF player effect shows at first, and stays as it is.
 
 LedFx's new page (`ui/`) takes `svg/icon.svg` and the icons of `files/web/`.
 
@@ -125,7 +133,7 @@ Matthew Bowley ([Mattallmighty](https://github.com/Mattallmighty)) designed and 
 animation. The first icons for iOS came from thatdonfc, the first Mac icon from
 Yeon Vinzenz Varapragasam, and the first installer icons from PastaLaPate.
 
-The letters of the name are outlines from [Geist](https://github.com/vercel/geist-font) Bold,
+The letters of the name and of the line below it are outlines from [Geist](https://github.com/vercel/geist-font) Bold,
 under the SIL Open Font License 1.1. No font is needed to show them.
 
 ## License

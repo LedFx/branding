@@ -12,7 +12,7 @@ import oxipng
 import resvg_py
 from PIL import Image
 
-from draw import FRAMES, SECONDS, SMALL, Drawing, animation, drawings, proposals
+from draw import FRAMES, SECONDS, SMALL, Drawing, animation, drawings
 
 ROOT = Path(__file__).parent
 PICTURES = drawings()
@@ -28,6 +28,10 @@ PREVIEWS = (
     "ring",
     "fx-white",
     "fx-black",
+    "wide-on-light",
+    "wide-on-dark",
+    "banner",
+    "social",
     "install",
     "uninstall",
 )
@@ -53,6 +57,10 @@ PNGS = (
         for color in ("white", "black")
         for width, height in ((200, 125), (512, 512), (1024, 640))
     ),
+    ("wide/wide-on-light.png", "wide-on-light", 1517, 608),
+    ("wide/wide-on-dark.png", "wide-on-dark", 1517, 608),
+    ("wide/banner.png", "banner", 1320, 512),
+    ("wide/social-preview.png", "social", 1280, 640),
 )
 
 
@@ -163,8 +171,6 @@ def everything() -> dict[str, bytes]:
     files["files/windows/install.ico"] = ico("install", ICO_SIZES)
     files["files/windows/uninstall.ico"] = ico("uninstall", ICO_SIZES)
     files["files/mac/ledfx.icns"] = icns("icon")
-    for name, drawing in proposals().items():
-        files[f"proposals/{name}.svg"] = drawing.svg().encode()
     for name in PREVIEWS:
         files[f"preview/{name}-on-light.png"] = preview(name, "#ffffff")
         files[f"preview/{name}-on-dark.png"] = preview(name, "#0d1117")
@@ -178,7 +184,7 @@ def main() -> int:
     made = everything()
     there = {
         str(path.relative_to(ROOT).as_posix())
-        for folder in ("svg", "files", "preview", "proposals")
+        for folder in ("svg", "files", "preview")
         for path in (ROOT / folder).rglob("*")
         if path.is_file()
     }
