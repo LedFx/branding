@@ -1,0 +1,15 @@
+[project]
+name = "ledfx-branding"
+version = "1"
+description = "LedFx's logo and artwork"
+requires-python = "==3.14.*"
+dependencies = ["pillow==13.0.0", "pyoxipng==9.1.1", "resvg-py==0.6.0"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["B", "I", "UP", "SIM", "RUF"]
