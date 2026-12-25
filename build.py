@@ -20,6 +20,22 @@ PICTURES = drawings()
 ICON_SIZES = (16, 20, 24, 32, 40, 48, 64, 96, 128, 180, 192, 256, 512, 1024, 2048)
 ICO_SIZES = (16, 20, 24, 32, 40, 48, 64, 128, 256)
 
+PREVIEWS = (
+    "icon",
+    "icon-bold",
+    "square",
+    "maskable",
+    "ring",
+    "fx-white",
+    "fx-black",
+    "wide-on-light",
+    "wide-on-dark",
+    "banner",
+    "social",
+    "install",
+    "uninstall",
+)
+
 # File, drawing, width, height.
 PNGS = (
     *((f"icon/icon-{size}.png", "icon", size, size) for size in ICON_SIZES),
@@ -133,6 +149,17 @@ def gif(size: int) -> bytes:
     return out.getvalue()
 
 
+def preview(name: str, background: str) -> bytes:
+    """A drawing on a page of one color, for the README."""
+    drawing = PICTURES[name]
+    height = 240
+    width = round(height * drawing.width / drawing.height)
+    image = render(drawing, width, height)
+    page = Image.new("RGBA", (width + 48, height + 48), background)
+    page.alpha_composite(image, (24, 24))
+    return png(page)
+
+
 def everything() -> dict[str, bytes]:
     files = {f"svg/{name}.svg": drawing.svg().encode() for name, drawing in PICTURES.items()}
     files["svg/animated.svg"] = Drawing(animation()).svg().encode()
@@ -144,6 +171,9 @@ def everything() -> dict[str, bytes]:
     files["files/windows/install.ico"] = ico("install", ICO_SIZES)
     files["files/windows/uninstall.ico"] = ico("uninstall", ICO_SIZES)
     files["files/mac/ledfx.icns"] = icns("icon")
+    for name in PREVIEWS:
+        files[f"preview/{name}-on-light.png"] = preview(name, "#ffffff")
+        files[f"preview/{name}-on-dark.png"] = preview(name, "#0d1117")
     files["files/animated/animated.svg"] = files["svg/animated.svg"]
     files["files/animated/animated-512.gif"] = gif(512)
     files["files/animated/animated-64.gif"] = gif(64)
@@ -154,7 +184,7 @@ def main() -> int:
     made = everything()
     there = {
         str(path.relative_to(ROOT).as_posix())
-        for folder in ("svg", "files")
+        for folder in ("svg", "files", "preview")
         for path in (ROOT / folder).rglob("*")
         if path.is_file()
     }
