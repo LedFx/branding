@@ -274,52 +274,85 @@ def mark(fill: str) -> str:
     return letters(Fx(*lines, width=508), fill)
 
 
-def wide(color: str) -> str:
+# The free space round the wide logo, and between the icon and the name.
+MARGIN = 48
+GAP = 90
+
+
+def wide(color: str) -> Drawing:
     """The round logo with the name beside it."""
-    return f'{icon()}\n<path fill="{color}" transform="translate(564 357.5)" d="{NAME}"/>'
-
-
-WIDE = 564 + NAME_WIDTH + 1
+    name = f'<path fill="{color}" transform="translate({512 + GAP} 357.5)" d="{NAME}"/>'
+    width = 512 + GAP + NAME_WIDTH
+    return Drawing(
+        placed(f"{icon()}\n{name}", MARGIN, MARGIN, 1), width + 2 * MARGIN, 512 + 2 * MARGIN
+    )
 
 
 def placed(body: str, x: float, y: float, scale: float) -> str:
     return f'<g transform="translate({number(x)} {number(y)}) scale({scale:.4g})">\n{body}\n</g>'
 
 
-def plate(width: int, height: int, logo: float, corner: int) -> str:
+def plate(width: int, height: int, logo: float, corner: int) -> Drawing:
     """The wide logo on a dark plate of its own, for places with only one picture."""
-    scale = logo / WIDE
-    return f'<rect width="{width}" height="{height}" rx="{corner}" fill="{PLATE}"/>\n' + placed(
-        wide(WHITE), (width - logo) / 2, (height - 512 * scale) / 2, scale
+    name = wide(WHITE)
+    scale = logo / name.width
+    left, top = (width - logo) / 2, (height - name.height * scale) / 2
+    return Drawing(
+        f'<rect width="{width}" height="{height}" rx="{corner}" fill="{PLATE}"/>\n'
+        + placed(name.body, left, top, scale),
+        width,
+        height,
     )
 
 
 SHIELD = "M425 336C397 354 370 361 342 361V425C342 463 372 490 425 508C478 490 508 463 508 425V361C480 361 453 354 425 336Z"
+# A few pixels show no curves: a flat top makes it a shield.
+SMALL_SHIELD = "M342 342H508V424C508 466 470 492 425 508C380 492 342 466 342 424Z"
 
 
-def shield() -> str:
+def shield(*, small: bool = False) -> str:
     """The installer's badge: Windows asks for administrator rights."""
+    shape = SMALL_SHIELD if small else SHIELD
     quarters = (
-        (342, 336, "#1fa2e6"),
-        (425, 336, "#ffd500"),
-        (342, 422, "#ffc400"),
-        (425, 422, "#0c88da"),
+        (341, 335, "#1fa2e6"),
+        (425, 335, "#ffd500"),
+        (341, 425, "#ffc400"),
+        (425, 425, "#0c88da"),
     )
     return (
-        f'<clipPath id="shield"><path d="{SHIELD}"/></clipPath>\n<g clip-path="url(#shield)">'
-        + "".join(f'<path fill="{fill}" d="M{x} {y}h84v87h-84z"/>' for x, y, fill in quarters)
+        f'<clipPath id="shield"><path d="{shape}"/></clipPath>\n<g clip-path="url(#shield)">'
+        + "".join(f'<path fill="{fill}" d="M{x} {y}h84v90h-84z"/>' for x, y, fill in quarters)
         + "</g>"
     )
 
 
-def cross() -> str:
+def cross(arm: float = 22, thickness: float = 13, ends: str = "round") -> str:
     """The uninstaller's badge."""
     return (
         '<linearGradient id="cross" x2="0" y2="1"><stop stop-color="#ea6420"/>'
         '<stop offset="1" stop-color="#cf3f0b"/></linearGradient>\n'
         '<circle cx="424" cy="431" r="73" fill="url(#cross)"/>'
-        '<path stroke="#fff" stroke-width="13" stroke-linecap="round" d="M402 409l44 44m0-44l-44 44"/>'
+        f'<path stroke="#fff" stroke-width="{number(thickness)}" stroke-linecap="{ends}"'
+        f' d="M{number(424 - arm)} {number(431 - arm)}l{number(2 * arm)} {number(2 * arm)}'
+        f'm0 {number(-2 * arm)}l{number(-2 * arm)} {number(2 * arm)}"/>'
     )
+
+
+# Half the width of the badge in the small sizes, in pixels.
+BADGE = {16: 4, 20: 5, 24: 6, 32: 6, 40: 8, 48: 8}
+
+
+def small_badge(name: str, size: int) -> str:
+    """A badge for a small size: larger, and with its middle between two pixels."""
+    half = BADGE[size]
+    middle = 512 * (1 - half / size)
+    if name == "install":
+        scale = 512 * half / size / (508 - 425)
+        return placed(shield(small=True), *([middle - 425 * scale] * 2), scale)
+    scale = 512 * half / size / 73
+    pixel = 73 / half
+    badge = cross(round(half / 2) * pixel, (1 if half < 8 else 1.5) * pixel, "butt")
+    return placed(badge, middle - 424 * scale, middle - 431 * scale, scale)
 
 
 # The sizes that have a drawing of their own: the FX's lines, its width, the rim.
@@ -328,7 +361,7 @@ SMALL = {
     20: ((5, 7, 8, 10, 15), 15, 1),
     24: ((6, 8, 9, 12, 18), 18.4, 1),
     32: ((9, 12, 13, 16, 23), 25, 1.25),
-    40: ((11, 15, 16.5, 20, 29), 31.6, 1.75),
+    40: ((11, 15, 16.5, 20, 29), 29, 1.75),
     48: ((14, 18, 20, 24, 34), 35.5, 2.2),
 }
 BADGES = {"install": shield, "uninstall": cross}
@@ -345,18 +378,25 @@ def drawings() -> dict[str, Drawing]:
         "ring": Drawing(rim(231, hollow=True)),
         "fx-white": Drawing(mark(WHITE), 512, 320),
         "fx-black": Drawing(mark(BLACK), 512, 320),
-        "wide-on-light": Drawing(wide(DARK), WIDE),
-        "wide-on-dark": Drawing(wide(WHITE), WIDE),
-        "banner": Drawing(plate(1320, 512, 1100, 64), 1320),
-        "social": Drawing(plate(1280, 640, 900, 0), 1280, 640),
     }
     for size, body in small.items():
         pictures[f"small/icon-{size}"] = Drawing(body)
     for name, badge in BADGES.items():
         pictures[name] = Drawing(f"{icon()}\n{badge()}")
         for size, body in small.items():
-            pictures[f"small/{name}-{size}"] = Drawing(f"{body}\n{badge()}")
+            corner = small_badge(name, size)
+            pictures[f"small/{name}-{size}"] = Drawing(f"{body}\n{corner}")
     return pictures
+
+
+def proposals() -> dict[str, Drawing]:
+    """Not chosen yet, by name in proposals/."""
+    return {
+        "wide-a-on-light": wide(DARK),
+        "wide-a-on-dark": wide(WHITE),
+        "banner": plate(1320, 512, 1160, 64),
+        "social": plate(1280, 640, 960, 0),
+    }
 
 
 # The animation ---------------------------------------------------------------

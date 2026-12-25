@@ -1,15 +1,10 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="svg/wide-on-dark.svg">
-    <img src="svg/wide-on-light.svg" alt="LedFx" height="120">
-  </picture>
-</p>
+<p align="center"><img src="svg/icon.svg" alt="LedFx" height="160"></p>
 
 # LedFx's logo and artwork
 
 This repository is the source of LedFx's logo. Everything in `svg/`, `files/` and
 `preview/` comes from [`draw.py`](draw.py) with one command. The name is written
-**LedFx**.
+**LedFx**, never in capitals.
 
 The logo is a white FX on a dark disc, with a rainbow around it: blue at the top, cyan
 and green on the right, yellow at the bottom, red and magenta on the left. This is a clean
@@ -29,10 +24,6 @@ The names are those in `svg/`.
 | `ring` | <img src="preview/ring-on-light.png" height="96"> | <img src="preview/ring-on-dark.png" height="96"> | The rim alone. |
 | `fx-white` | <img src="preview/fx-white-on-light.png" height="96"> | <img src="preview/fx-white-on-dark.png" height="96"> | The mark alone, for dark backgrounds. |
 | `fx-black` | <img src="preview/fx-black-on-light.png" height="96"> | <img src="preview/fx-black-on-dark.png" height="96"> | The mark alone, for light backgrounds. |
-| `wide-on-light` | <img src="preview/wide-on-light-on-light.png" height="96"> | <img src="preview/wide-on-light-on-dark.png" height="96"> | The logo with the name, for light backgrounds. |
-| `wide-on-dark` | <img src="preview/wide-on-dark-on-light.png" height="96"> | <img src="preview/wide-on-dark-on-dark.png" height="96"> | The logo with the name, for dark backgrounds. |
-| `banner` | <img src="preview/banner-on-light.png" height="96"> | <img src="preview/banner-on-dark.png" height="96"> | The same on a plate of its own, where only one picture is possible. |
-| `social` | <img src="preview/social-on-light.png" height="96"> | <img src="preview/social-on-dark.png" height="96"> | The picture for a shared link. |
 | `install` | <img src="preview/install-on-light.png" height="96"> | <img src="preview/install-on-dark.png" height="96"> | The Windows installer. |
 | `uninstall` | <img src="preview/uninstall-on-light.png" height="96"> | <img src="preview/uninstall-on-dark.png" height="96"> | The Windows uninstaller. |
 
@@ -40,12 +31,17 @@ The names are those in `svg/`.
 
 <img src="svg/animated.svg" alt="The animated logo" height="160">
 
+Leave free space round the logo, at least an eighth of its width on each side: no text, no
+other logo, no edge of a page.
+
+[`proposals/`](proposals) has the logo with the name beside it, a banner and a picture for shared links.
+None of them is chosen yet: do not use them.
+
 ## Which file for what
 
 | For | File |
 | --- | --- |
 | A page or a document | `svg/icon.svg`, or `files/icon/icon-*.png` from 16 to 2048 pixels |
-| A README | `svg/wide-on-light.svg` and `svg/wide-on-dark.svg`, or `files/wide/banner.png` |
 | Windows | `files/windows/ledfx.ico` (16, 20, 24, 32, 40, 48, 64, 128, 256), `install.ico`, `uninstall.ico` |
 | Mac | `files/mac/ledfx.icns` (16 to 1024); `menubarTemplate.png` with `@2x` and `@3x` for the menu bar |
 | A tray icon | `files/icon/tray-512.png` |
@@ -53,7 +49,6 @@ The names are those in `svg/`.
 | iPhone and iPad | `files/web/apple-touch-icon.png` (180, no transparency) |
 | Android and installed web pages | `files/web/icon-192.png`, `icon-512.png`, and `icon-maskable-512.png` with `"purpose": "maskable"` |
 | A store | `files/square/square-512.png`, `square-1024.png` |
-| A shared link | `files/wide/social-preview.png` (1280 by 640) |
 | A moving logo | `files/animated/animated.svg`; `animated-512.gif` and `animated-64.gif` where an SVG is not possible |
 
 The icons of 16, 20, 24, 32, 40 and 48 pixels are drawings of their own
@@ -64,9 +59,8 @@ make them by shrinking a larger one.
 
 | | |
 | --- | --- |
-| Disc, and the name on light | `#2c2f33` |
-| FX, and the name on dark | `#ffffff` |
-| Plate of the banner | `#1b1d20` |
+| Disc | `#2c2f33` |
+| FX | `#ffffff` |
 
 The rainbow, in the middle of the rim, clockwise from the top:
 
@@ -75,6 +69,8 @@ The rainbow, in the middle of the rim, clockwise from the top:
 | `#6d47ff` | `#477dff` | `#47d9ff` | `#47ffc9` | `#47ff6d` | `#7dff47` | `#d9ff47` | `#ffc947` | `#ff6d47` | `#ff477d` | `#ff47d9` | `#c947ff` |
 
 It leans: from the rim's inner to its outer edge, the hue moves by 35°.
+
+The amber of LedFx's web page is not a color of the logo.
 
 ## Building
 
@@ -102,7 +98,6 @@ After a change here, copy these.
 | `ledfx_assets/favicon.ico` | `files/web/favicon.ico` |
 | `ledfx_assets/logo.icns` | `files/mac/ledfx.icns` |
 | `ledfx_assets/discord_square.png` | `files/square/square-512.png` |
-| `ledfx_assets/banner.png` | `files/wide/banner.png` |
 | `ledfx_assets/fx_white.png` | `files/mark/fx-white-512x512.png` |
 | `ledfx_assets/fx_black.png` | `files/mark/fx-black-512x512.png` |
 | `ledfx_assets/animated.gif` | `files/animated/animated-512.gif` |

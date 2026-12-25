@@ -56,5 +56,5 @@
 <circle cx="256" cy="256" r="231" fill="#2c2f33"/>
 <path fill="#ffffff" d="M84 154.5L286.5 154.5L331.5 215L376.5 154.5L437.5 154.5L362 256L437.5 357.5L376.5 357.5L331.5 297L286.5 357.5L225.5 357.5L301 256L256 195.5L114.5 195.5ZM74.5 357.5L135.5 357.5L211 256L271.5 256L241 215L129 215L154.75 249.62Z"/>
 <clipPath id="shield"><path d="M425 336C397 354 370 361 342 361V425C342 463 372 490 425 508C478 490 508 463 508 425V361C480 361 453 354 425 336Z"/></clipPath>
-<g clip-path="url(#shield)"><path fill="#1fa2e6" d="M342 336h84v87h-84z"/><path fill="#ffd500" d="M425 336h84v87h-84z"/><path fill="#ffc400" d="M342 422h84v87h-84z"/><path fill="#0c88da" d="M425 422h84v87h-84z"/></g>
+<g clip-path="url(#shield)"><path fill="#1fa2e6" d="M341 335h84v90h-84z"/><path fill="#ffd500" d="M425 335h84v90h-84z"/><path fill="#ffc400" d="M341 425h84v90h-84z"/><path fill="#0c88da" d="M425 425h84v90h-84z"/></g>
 </svg>

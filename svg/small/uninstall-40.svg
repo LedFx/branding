@@ -54,7 +54,9 @@
 <path fill="url(#h0)" d="M256 256L235.9 -50.5L276.1 -50.5Z"/>
 </g>
 <circle cx="256" cy="256" r="233.6" fill="#2c2f33"/>
-<path fill="#ffffff" d="M64.35 140.8L289.99 140.8L340.13 209.46L390.27 140.8L458.24 140.8L374.11 256L458.24 371.2L390.27 371.2L340.13 302.54L289.99 371.2L222.01 371.2L306.14 256L259.4 192L101.74 192ZM53.76 371.2L121.73 371.2L205.86 256L273.27 256L240.55 211.2L114.49 211.2L142.55 249.62Z"/>
+<path fill="#ffffff" d="M80.11 140.8L287.19 140.8L333.21 209.46L379.22 140.8L441.6 140.8L364.39 256L441.6 371.2L379.22 371.2L333.21 302.54L287.19 371.2L224.81 371.2L302.02 256L259.12 192L114.43 192ZM70.4 371.2L132.78 371.2L209.98 256L271.85 256L241.83 211.2L126.13 211.2L151.88 249.62Z"/>
+<g transform="translate(-185.16 -194.98) scale(1.403)">
 <linearGradient id="cross" x2="0" y2="1"><stop stop-color="#ea6420"/><stop offset="1" stop-color="#cf3f0b"/></linearGradient>
-<circle cx="424" cy="431" r="73" fill="url(#cross)"/><path stroke="#fff" stroke-width="13" stroke-linecap="round" d="M402 409l44 44m0-44l-44 44"/>
+<circle cx="424" cy="431" r="73" fill="url(#cross)"/><path stroke="#fff" stroke-width="13.69" stroke-linecap="butt" d="M387.5 394.5l73 73m0 -73l-73 73"/>
+</g>
 </svg>

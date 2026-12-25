@@ -55,6 +55,8 @@
 </g>
 <circle cx="256" cy="256" r="234.67" fill="#2c2f33"/>
 <path fill="#ffffff" d="M70.01 128L288.98 128L337.64 204.29L386.3 128L452.27 128L370.62 256L452.27 384L386.3 384L337.64 307.71L288.98 384L223.02 384L304.66 256L250.23 170.67L97.22 170.67ZM59.73 384L125.7 384L207.34 256L272.76 256L231.94 192L118.67 192L150.43 241.8Z"/>
+<g transform="translate(-359.45 -371.73) scale(1.753)">
 <linearGradient id="cross" x2="0" y2="1"><stop stop-color="#ea6420"/><stop offset="1" stop-color="#cf3f0b"/></linearGradient>
-<circle cx="424" cy="431" r="73" fill="url(#cross)"/><path stroke="#fff" stroke-width="13" stroke-linecap="round" d="M402 409l44 44m0-44l-44 44"/>
+<circle cx="424" cy="431" r="73" fill="url(#cross)"/><path stroke="#fff" stroke-width="12.17" stroke-linecap="butt" d="M387.5 394.5l73 73m0 -73l-73 73"/>
+</g>
 </svg>

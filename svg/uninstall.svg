@@ -56,5 +56,5 @@
 <circle cx="256" cy="256" r="231" fill="#2c2f33"/>
 <path fill="#ffffff" d="M84 154.5L286.5 154.5L331.5 215L376.5 154.5L437.5 154.5L362 256L437.5 357.5L376.5 357.5L331.5 297L286.5 357.5L225.5 357.5L301 256L256 195.5L114.5 195.5ZM74.5 357.5L135.5 357.5L211 256L271.5 256L241 215L129 215L154.75 249.62Z"/>
 <linearGradient id="cross" x2="0" y2="1"><stop stop-color="#ea6420"/><stop offset="1" stop-color="#cf3f0b"/></linearGradient>
-<circle cx="424" cy="431" r="73" fill="url(#cross)"/><path stroke="#fff" stroke-width="13" stroke-linecap="round" d="M402 409l44 44m0-44l-44 44"/>
+<circle cx="424" cy="431" r="73" fill="url(#cross)"/><path stroke="#fff" stroke-width="13" stroke-linecap="round" d="M402 409l44 44m0 -44l-44 44"/>
 </svg>

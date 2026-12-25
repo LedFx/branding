@@ -55,6 +55,8 @@
 </g>
 <circle cx="256" cy="256" r="230.4" fill="#2c2f33"/>
 <path fill="#ffffff" d="M74.05 128L288.26 128L335.87 204.29L383.47 128L448 128L368.13 256L448 384L383.47 384L335.87 307.71L288.26 384L223.74 384L303.6 256L255.68 179.2L106 179.2ZM64 384L128.53 384L208.4 256L272.4 256L240.45 204.8L121.65 204.8L148.73 248.2Z"/>
-<clipPath id="shield"><path d="M425 336C397 354 370 361 342 361V425C342 463 372 490 425 508C478 490 508 463 508 425V361C480 361 453 354 425 336Z"/></clipPath>
-<g clip-path="url(#shield)"><path fill="#1fa2e6" d="M342 336h84v87h-84z"/><path fill="#ffd500" d="M425 336h84v87h-84z"/><path fill="#ffc400" d="M342 422h84v87h-84z"/><path fill="#0c88da" d="M425 422h84v87h-84z"/></g>
+<g transform="translate(-271.42 -271.42) scale(1.542)">
+<clipPath id="shield"><path d="M342 342H508V424C508 466 470 492 425 508C380 492 342 466 342 424Z"/></clipPath>
+<g clip-path="url(#shield)"><path fill="#1fa2e6" d="M341 335h84v90h-84z"/><path fill="#ffd500" d="M425 335h84v90h-84z"/><path fill="#ffc400" d="M341 425h84v90h-84z"/><path fill="#0c88da" d="M425 425h84v90h-84z"/></g>
+</g>
 </svg>
