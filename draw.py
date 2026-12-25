@@ -10,6 +10,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from math import cos, degrees, hypot, radians, sin
 
+from proposed_names import NAMES
+
 DARK = "#2c2f33"
 WHITE = "#ffffff"
 BLACK = "#000000"
@@ -279,12 +281,16 @@ MARGIN = 48
 GAP = 90
 
 
-def wide(color: str) -> Drawing:
+def wide(
+    color: str, name: str = NAME, width: int = NAME_WIDTH, capitals: int = 203, gap: int = GAP
+) -> Drawing:
     """The round logo with the name beside it."""
-    name = f'<path fill="{color}" transform="translate({512 + GAP} 357.5)" d="{NAME}"/>'
-    width = 512 + GAP + NAME_WIDTH
+    baseline = number(CENTER + capitals / 2)
+    text = f'<path fill="{color}" transform="translate({512 + gap} {baseline})" d="{name}"/>'
     return Drawing(
-        placed(f"{icon()}\n{name}", MARGIN, MARGIN, 1), width + 2 * MARGIN, 512 + 2 * MARGIN
+        placed(f"{icon()}\n{text}", MARGIN, MARGIN, 1),
+        512 + gap + width + 2 * MARGIN,
+        512 + 2 * MARGIN,
     )
 
 
@@ -396,6 +402,8 @@ def proposals() -> dict[str, Drawing]:
         "wide-a-on-dark": wide(WHITE),
         "banner": plate(1320, 512, 1160, 64),
         "social": plate(1280, 640, 960, 0),
+        **{f"wide-{letter}-on-light": wide(DARK, *name) for letter, name in NAMES.items()},
+        **{f"wide-{letter}-on-dark": wide(WHITE, *name) for letter, name in NAMES.items()},
     }
 
 
