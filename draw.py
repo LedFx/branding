@@ -72,7 +72,9 @@ class Rainbow:
 
 
 RIM = Rainbow(turn=-1, hue=270, lean=360 / 256, low=0x47, high=0xFF, sectors=48)
-SQUARE = Rainbow(turn=1, hue=1.2, lean=-0.486, low=0x39, high=0xEE, sectors=72)
+# The square has the same colors at the same angles as the rim, but there is more
+# room outside the disc, so its rainbow leans less.
+SQUARE = Rainbow(turn=-1, hue=134, lean=0.486, low=0x47, high=0xFF, sectors=72)
 
 
 def rainbow(colors: Rainbow, inner: float, outer: Callable[[float], float]) -> str:
@@ -376,13 +378,13 @@ class Stroke:
 
 
 BAR_AND_X = (
-    Stroke("M70 175H271.3L333 258", 305, 25, 62),
-    Stroke("M248 368L333 254", 143, 49, 62),
-    Stroke("M331.5 256L415 144", 140, 72, 87),
-    Stroke("M331.5 256L415 368", 140, 72, 87),
+    Stroke("M70 175H271.3L340 267.4", 317, 25, 70),
+    Stroke("M240.8 377.6L340 246.6", 165, 49, 70),
+    Stroke("M331.5 256L421.2 135.7", 151, 72, 87),
+    Stroke("M331.5 256L421.2 376.3", 151, 72, 87),
 )
 LEG_AND_ARM = (
-    Stroke("M97 368L192.5 240", 160, 25, 48),
+    Stroke("M89.8 377.6L192.5 240", 172, 25, 48),
     Stroke("M120 235.5H280", 160, 50, 72),
 )
 # The turns: (from frame, to frame, from degrees, to degrees, curve). A curve is
