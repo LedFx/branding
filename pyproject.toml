@@ -5,6 +5,10 @@ description = "LedFx's logo and artwork"
 requires-python = "==3.14.*"
 dependencies = ["pillow==13.0.0", "pyoxipng==9.1.1", "resvg-py==0.6.0"]
 
+[dependency-groups]
+# hk's ruff steps run this one, from uv.lock.
+dev = ["ruff==0.15.0"]
+
 [tool.uv]
 package = false
 
