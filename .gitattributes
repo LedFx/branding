@@ -1,0 +1,6 @@
+# build.py --check compares bytes, and the originals stay as they are: no change
+# of line endings at checkout or commit, whatever core.autocrlf says.
+files/** -text
+original/** -text
+preview/** -text
+svg/** -text

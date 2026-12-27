@@ -112,8 +112,9 @@ names its commit.
 
 To change the logo, change `draw.py`, run the build, and commit what it wrote. An SVG that
 was changed by hand is written over. CI runs the check on x86-64 Linux, where the files are
-the same to the byte each time. The versions of the tools are locked: a new one can change
-some bytes.
+the same to the byte each time. On systems other than x86-64 Linux, `build.py --check` may
+name files that you didn't change, and CI decides. The versions of the tools are locked: a
+new one can change some bytes.
 
 ## Where the files go in LedFx/LedFx
 
