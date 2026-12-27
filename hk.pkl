@@ -1,0 +1,6 @@
+amends "hk:/git/github.com/LedFx/.github@40b4482e7427546a9646de5610f90c3120373cf9/hk/base.pkl"
+
+// The original artwork, and what build.py makes: byte for byte as they are.
+// `mise run check` compares the latter with a new build, which takes too long for
+// each commit.
+exclude = List("files/**", "original/**", "preview/**", "svg/**")

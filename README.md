@@ -83,12 +83,32 @@ The amber of LedFx's web page is not a color of the logo.
 
 ## Building
 
-With [uv](https://docs.astral.sh/uv/):
+With [uv](https://docs.astral.sh/uv/) alone:
 
 ```sh
 uv run build.py          # makes everything again
 uv run build.py --check  # changes nothing; fails when a committed file differs
+uv run ruff check --fix  # lint
+uv run ruff format       # format
 ```
+
+CI runs the other checks (actionlint, zizmor, ...).
+
+To run all of them yourself, install [mise](https://mise.jdx.dev). It provides uv and the
+other tools, in the versions that CI uses:
+
+```sh
+mise install
+mise run setup                   # installs the Python tools
+mise run check                   # ruff, actionlint, zizmor, ..., then build.py --check
+mise run fix                     # repairs what can be repaired; builds nothing
+mise exec -- hk install --mise   # optional: git checks each commit, without the build
+```
+
+The checks run in [hk](https://hk.jdx.dev), which has no build for Intel Macs. There,
+`check` and `fix` don't work: use the uv commands, and leave the other checks to CI. Most of
+the checks come from [LedFx/.github](https://github.com/LedFx/.github#checks); `hk.pkl`
+names its commit.
 
 To change the logo, change `draw.py`, run the build, and commit what it wrote. An SVG that
 was changed by hand is written over. CI runs the check on x86-64 Linux, where the files are
