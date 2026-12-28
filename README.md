@@ -116,6 +116,9 @@ the same to the byte each time. On systems other than x86-64 Linux, `build.py --
 name files that you didn't change, and CI decides. The versions of the tools are locked: a
 new one can change some bytes.
 
+Pull requests reach `main` through the
+[merge queue](https://github.com/LedFx/.github/blob/main/docs/merge-queue.md).
+
 ## Where the files go in LedFx/LedFx
 
 After a change here, copy these.
