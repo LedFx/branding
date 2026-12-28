@@ -2,8 +2,9 @@ name: Check
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  # The merge queue's run. It tests the very commit that becomes main, so a push
+  # to main needs no run of its own.
+  merge_group:
   # A fault in an action can become known without a commit here.
   schedule:
     - cron: "17 5 * * 1"
