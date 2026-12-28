@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  # A fault in an action can become known without a commit here.
+  schedule:
+    - cron: "17 5 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -14,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
@@ -27,3 +30,5 @@ jobs:
       # Also builds everything, and fails when a committed file is not what
       # draw.py gives.
       - run: mise run check
+        env:
+          ZIZMOR_GITHUB_TOKEN: ${{ github.token }} # it may only read
