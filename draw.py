@@ -458,27 +458,6 @@ def plate(width: int, height: int, logo: float, corner: int = 0, *, line: bool =
     return Drawing(body + placed(name.body, left, top, scale), width, height)
 
 
-SHIELD = "M425 336C397 354 370 361 342 361V425C342 463 372 490 425 508C478 490 508 463 508 425V361C480 361 453 354 425 336Z"
-# A few pixels show no curves: a flat top makes it a shield.
-SMALL_SHIELD = "M342 342H508V424C508 466 470 492 425 508C380 492 342 466 342 424Z"
-
-
-def shield(*, small: bool = False) -> str:
-    """The installer's badge: Windows asks for administrator rights."""
-    shape = SMALL_SHIELD if small else SHIELD
-    quarters = (
-        (341, 335, "#1fa2e6"),
-        (425, 335, "#ffd500"),
-        (341, 425, "#ffc400"),
-        (425, 425, "#0c88da"),
-    )
-    return (
-        f'<clipPath id="shield"><path d="{shape}"/></clipPath>\n<g clip-path="url(#shield)">'
-        + "".join(f'<path fill="{fill}" d="M{x} {y}h84v90h-84z"/>' for x, y, fill in quarters)
-        + "</g>"
-    )
-
-
 def cross(arm: float = 22, thickness: float = 13, ends: str = "round") -> str:
     """The uninstaller's badge."""
     return (
@@ -495,13 +474,10 @@ def cross(arm: float = 22, thickness: float = 13, ends: str = "round") -> str:
 BADGE = {16: 4, 20: 5, 24: 6, 32: 6, 40: 8, 48: 8}
 
 
-def small_badge(name: str, size: int) -> str:
-    """A badge for a small size: larger, and with its middle between two pixels."""
+def small_cross(size: int) -> str:
+    """The badge for a small size: larger, and with its middle between two pixels."""
     half = BADGE[size]
     middle = 512 * (1 - half / size)
-    if name == "install":
-        scale = 512 * half / size / (508 - 425)
-        return placed(shield(small=True), *([middle - 425 * scale] * 2), scale)
     scale = 512 * half / size / 73
     pixel = 73 / half
     badge = cross(round(half / 2) * pixel, (1 if half < 8 else 1.5) * pixel, "butt")
@@ -517,7 +493,6 @@ SMALL = {
     40: ((11, 15, 16.5, 20, 29), 29, 1.75),
     48: ((14, 18, 20, 24, 34), 35.5, 2.2),
 }
-BADGES = {"install": shield, "uninstall": cross}
 
 
 def drawings() -> dict[str, Drawing]:
@@ -536,13 +511,10 @@ def drawings() -> dict[str, Drawing]:
         "banner": plate(1320, 512, 1160, 64),
         "social": plate(1280, 640, 900, line=True),
     }
+    pictures["uninstall"] = Drawing(f"{icon()}\n{cross()}")
     for size, body in small.items():
         pictures[f"small/icon-{size}"] = Drawing(body)
-    for name, badge in BADGES.items():
-        pictures[name] = Drawing(f"{icon()}\n{badge()}")
-        for size, body in small.items():
-            corner = small_badge(name, size)
-            pictures[f"small/{name}-{size}"] = Drawing(f"{body}\n{corner}")
+        pictures[f"small/uninstall-{size}"] = Drawing(f"{body}\n{small_cross(size)}")
     return pictures
 
 
