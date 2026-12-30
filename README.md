@@ -33,7 +33,6 @@ The names are those in `svg/`.
 | `wide-on-dark` | <img src="preview/wide-on-dark-on-light.png" height="96"> | <img src="preview/wide-on-dark-on-dark.png" height="96"> | The logo with the name, for dark backgrounds. |
 | `banner` | <img src="preview/banner-on-light.png" height="96"> | <img src="preview/banner-on-dark.png" height="96"> | The same on a plate of its own, where only one picture is possible. |
 | `social` | <img src="preview/social-on-light.png" height="96"> | <img src="preview/social-on-dark.png" height="96"> | The picture for a shared link. |
-| `install` | <img src="preview/install-on-light.png" height="96"> | <img src="preview/install-on-dark.png" height="96"> | The Windows installer. |
 | `uninstall` | <img src="preview/uninstall-on-light.png" height="96"> | <img src="preview/uninstall-on-dark.png" height="96"> | The Windows uninstaller. |
 
 [`svg/animated.svg`](svg/animated.svg) is the animated logo: the rim turns while the FX is written.
@@ -49,7 +48,7 @@ other logo, no edge of a page.
 | --- | --- |
 | A page or a document | `svg/icon.svg`, or `files/icon/icon-*.png` from 16 to 2048 pixels |
 | A README | `svg/wide-on-light.svg` and `svg/wide-on-dark.svg`, or `files/wide/banner.png` |
-| Windows | `files/windows/ledfx.ico` (16, 20, 24, 32, 40, 48, 64, 128, 256), `install.ico`, `uninstall.ico` |
+| Windows | `files/windows/ledfx.ico` (16, 20, 24, 32, 40, 48, 64, 128, 256), for LedFx and its setup; `uninstall.ico` |
 | Mac | `files/mac/ledfx.icns` (16 to 1024); `menubarTemplate.png` with `@2x` and `@3x` for the menu bar |
 | A tray icon | `files/icon/tray-512.png` |
 | A web page's icon | `files/web/favicon.ico` (16, 32, 48) and `files/web/favicon.svg` |
@@ -134,10 +133,8 @@ After a change here, copy these.
 | `ledfx_assets/banner.png` | `files/wide/banner.png` |
 | `ledfx_assets/fx_white.png` | `files/mark/fx-white-512x512.png` |
 | `ledfx_assets/fx_black.png` | `files/mark/fx-black-512x512.png` |
-| `installer/icons/install_icon.ico` | `files/windows/install.ico` |
-| `installer/icons/install_icon.png` | `files/windows/install-512.png` |
-| `installer/icons/uninstall_icon.ico` | `files/windows/uninstall.ico` |
-| `installer/icons/uninstall_icon.png` | `files/windows/uninstall-512.png` |
+| `installer/icons/install_icon.ico` | `files/windows/ledfx.ico` |
+| `installer/icons/install_icon.png` | `files/icon/icon-512.png` |
 
 `banner.png` has to keep its name: LedFx's pages on PyPI load it from there.
 `animated.gif` is what the GIF player effect shows at first, and stays as it is.

@@ -32,7 +32,6 @@ PREVIEWS = (
     "wide-on-dark",
     "banner",
     "social",
-    "install",
     "uninstall",
 )
 
@@ -49,7 +48,6 @@ PNGS = (
     ("mac/menubarTemplate.png", "fx-black", 18, 18),
     ("mac/menubarTemplate@2x.png", "fx-black", 36, 36),
     ("mac/menubarTemplate@3x.png", "fx-black", 54, 54),
-    ("windows/install-512.png", "install", 512, 512),
     ("windows/uninstall-512.png", "uninstall", 512, 512),
     ("mark/ring-512.png", "ring", 512, 512),
     *(
@@ -168,7 +166,6 @@ def everything() -> dict[str, bytes]:
     files["files/web/favicon.svg"] = files["svg/icon-bold.svg"]
     files["files/web/favicon.ico"] = ico("icon", (16, 32, 48))
     files["files/windows/ledfx.ico"] = ico("icon", ICO_SIZES)
-    files["files/windows/install.ico"] = ico("install", ICO_SIZES)
     files["files/windows/uninstall.ico"] = ico("uninstall", ICO_SIZES)
     files["files/mac/ledfx.icns"] = icns("icon")
     for name in PREVIEWS:
