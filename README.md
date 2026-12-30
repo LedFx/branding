@@ -33,6 +33,7 @@ The names are those in `svg/`.
 | `wide-on-dark` | <img src="preview/wide-on-dark-on-light.png" height="96"> | <img src="preview/wide-on-dark-on-dark.png" height="96"> | The logo with the name, for dark backgrounds. |
 | `banner` | <img src="preview/banner-on-light.png" height="96"> | <img src="preview/banner-on-dark.png" height="96"> | The same on a plate of its own, where only one picture is possible. |
 | `social` | <img src="preview/social-on-light.png" height="96"> | <img src="preview/social-on-dark.png" height="96"> | The picture for a shared link. |
+| `discord-banner` | <img src="preview/discord-banner-on-light.png" height="96"> | <img src="preview/discord-banner-on-dark.png" height="96"> | Behind the round logo, where the page adds that and the name itself. |
 | `uninstall` | <img src="preview/uninstall-on-light.png" height="96"> | <img src="preview/uninstall-on-dark.png" height="96"> | The Windows uninstaller. |
 
 [`svg/animated.svg`](svg/animated.svg) is the animated logo: the rim turns while the FX is written.
@@ -56,6 +57,7 @@ other logo, no edge of a page.
 | Android and installed web pages | `files/web/icon-192.png`, `icon-512.png`, and `icon-maskable-512.png` with `"purpose": "maskable"` |
 | A store | `files/square/square-512.png`, `square-1024.png` |
 | A shared link, such as a repository's social preview | `files/wide/social-preview.png` (1280 by 640) |
+| The banner of a profile on Discord | `files/wide/discord-banner.png` (1360 by 480). The round logo covers its lower left, so it has no logo or text of its own |
 | A moving logo | `files/animated/animated.svg`; `animated-512.gif` and `animated-64.gif` where an SVG is not possible |
 
 The icons of 16, 20, 24, 32, 40 and 48 pixels are drawings of their own

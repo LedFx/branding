@@ -458,6 +458,30 @@ def plate(width: int, height: int, logo: float, corner: int = 0, *, line: bool =
     return Drawing(body + placed(name.body, left, top, scale), width, height)
 
 
+# How many LEDs are lit in each column of the wall, as in a picture of music.
+MUSIC = (
+    *(3, 5, 7, 6, 8, 10, 8, 6, 7, 5, 4, 6, 8, 9, 7, 5, 6),
+    *(9, 11, 9, 7, 8, 6, 4, 5, 7, 8, 6, 5, 6, 4, 3, 4, 2),
+)
+
+
+def wall(rows: int = 12, pitch: int = 20, radius: float = 7) -> Drawing:
+    """A wall of LEDs that shows music, for places that put the logo and the name on top."""
+    width, height = len(MUSIC) * pitch, rows * pitch
+    lights = [f'<rect width="{width}" height="{height}" fill="{PLATE}"/>']
+    for column, lit in enumerate(MUSIC):
+        color = RIM.color((310 + 320 * column / (len(MUSIC) - 1)) % 360)
+        for row in range(rows):
+            # The light grows from the bottom to the top of a column. The rest is off.
+            on = row < lit
+            look = f'fill="{color}" opacity="{0.35 + 0.65 * (row + 1) / lit:.2f}"'
+            lights.append(
+                f'<circle cx="{(column + 0.5) * pitch:g}" cy="{height - (row + 0.5) * pitch:g}"'
+                f' r="{radius:g}" {look if on else f'fill="{DARK}"'}/>'
+            )
+    return Drawing("\n".join(lights), width, height)
+
+
 def cross(arm: float = 22, thickness: float = 13, ends: str = "round") -> str:
     """The uninstaller's badge."""
     return (
@@ -510,6 +534,7 @@ def drawings() -> dict[str, Drawing]:
         "wide-on-dark": wide(WHITE),
         "banner": plate(1320, 512, 1160, 64),
         "social": plate(1280, 640, 900, line=True),
+        "discord-banner": wall(),
     }
     pictures["uninstall"] = Drawing(f"{icon()}\n{cross()}")
     for size, body in small.items():

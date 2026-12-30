@@ -32,6 +32,7 @@ PREVIEWS = (
     "wide-on-dark",
     "banner",
     "social",
+    "discord-banner",
     "uninstall",
 )
 
@@ -59,6 +60,7 @@ PNGS = (
     ("wide/wide-on-dark.png", "wide-on-dark", 1517, 608),
     ("wide/banner.png", "banner", 1320, 512),
     ("wide/social-preview.png", "social", 1280, 640),
+    ("wide/discord-banner.png", "discord-banner", 1360, 480),
 )
 
 
