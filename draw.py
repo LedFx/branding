@@ -465,12 +465,14 @@ MUSIC = (
 )
 
 
-def wall(rows: int = 12, pitch: int = 20, radius: float = 7) -> Drawing:
+def wall(
+    rows: int = 12, pitch: int = 20, radius: float = 7, music: tuple[int, ...] = MUSIC
+) -> Drawing:
     """A wall of LEDs that shows music, for places that put the logo and the name on top."""
-    width, height = len(MUSIC) * pitch, rows * pitch
+    width, height = len(music) * pitch, rows * pitch
     lights = [f'<rect width="{width}" height="{height}" fill="{PLATE}"/>']
-    for column, lit in enumerate(MUSIC):
-        color = RIM.color((310 + 320 * column / (len(MUSIC) - 1)) % 360)
+    for column, lit in enumerate(music):
+        color = RIM.color((310 + 320 * column / (len(music) - 1)) % 360)
         for row in range(rows):
             # The light grows from the bottom to the top of a column. The rest is off.
             on = row < lit
@@ -480,6 +482,56 @@ def wall(rows: int = 12, pitch: int = 20, radius: float = 7) -> Drawing:
                 f' r="{radius:g}" {look if on else f'fill="{DARK}"'}/>'
             )
     return Drawing("\n".join(lights), width, height)
+
+
+# The pictures in LedFx's setup for Windows, in pixels at 100%. The setup cuts off at the
+# top what its page has no room for: that depends a little on the scaling.
+SETUP_SIDE = (190, 500)
+SETUP_HEADER = (240, 90)
+
+
+def quiet_wall(width: int, height: int, music: tuple[int, ...], rows: int, right: int) -> str:
+    """The wall as a hint behind the logo, in the lower right, down to the edge."""
+    lights = wall(rows, music=music)
+    scale = right / lights.width
+    return f'<g opacity="0.5">{placed(lights.body, width - right, height - lights.height * scale, scale)}</g>'
+
+
+def setup_side() -> Drawing:
+    """Beside the first and the last page of the setup."""
+    width, height = SETUP_SIDE
+    logo, name = 108, 96
+    top = height - 345
+    scale = name / NAME_WIDTH
+    return Drawing(
+        f'<rect width="{width}" height="{height}" fill="{PLATE}"/>\n'
+        + quiet_wall(width, height, MUSIC[10:25], 11, width)
+        + "\n"
+        + placed(icon(), (width - logo) / 2, top, logo / 512)
+        + f'\n<path fill="{WHITE}" transform="translate({number((width - name) / 2)} '
+        f'{top + logo + 42}) scale({scale:.4g})" d="{NAME}"/>',
+        width,
+        height,
+    )
+
+
+def setup_header() -> Drawing:
+    """At the right of the line with the title, on the other pages. Its middle always shows."""
+    width, height = SETUP_HEADER
+    logo = 44
+    lights = quiet_wall(width, height, MUSIC[12:34], 7, width)
+    # The LEDs come up out of the dark, so that no edge of the picture shows.
+    fade = (
+        f'<linearGradient id="dark"><stop stop-color="{PLATE}"/>'
+        f'<stop offset="0.75" stop-color="{PLATE}" stop-opacity="0"/></linearGradient>'
+    )
+    return Drawing(
+        f'<defs>{fade}</defs>\n<rect width="{width}" height="{height}" fill="{PLATE}"/>\n{lights}\n'
+        f'<rect width="{width}" height="{height}" fill="url(#dark)"/>\n'
+        + placed(icon(), width - logo - 14, (height - logo) / 2, logo / 512),
+        width,
+        height,
+    )
 
 
 def cross(arm: float = 22, thickness: float = 13, ends: str = "round") -> str:
@@ -535,6 +587,8 @@ def drawings() -> dict[str, Drawing]:
         "banner": plate(1320, 512, 1160, 64),
         "social": plate(1280, 640, 900, line=True),
         "discord-banner": wall(),
+        "setup-side": setup_side(),
+        "setup-header": setup_header(),
     }
     pictures["uninstall"] = Drawing(f"{icon()}\n{cross()}")
     for size, body in small.items():

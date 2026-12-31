@@ -12,7 +12,7 @@ import oxipng
 import resvg_py
 from PIL import Image
 
-from draw import FRAMES, SECONDS, SMALL, Drawing, animation, drawings
+from draw import FRAMES, SECONDS, SETUP_HEADER, SETUP_SIDE, SMALL, Drawing, animation, drawings
 
 ROOT = Path(__file__).parent
 PICTURES = drawings()
@@ -33,11 +33,25 @@ PREVIEWS = (
     "banner",
     "social",
     "discord-banner",
+    "setup-side",
+    "setup-header",
     "uninstall",
 )
 
+# The scalings of Windows, in percent, that the setup has pictures for.
+SCALINGS = (100, 125, 150, 175, 200, 225, 250, 300)
+
 # File, drawing, width, height.
 PNGS = (
+    *(
+        (
+            f"windows/setup-{name}-{percent}.png",
+            f"setup-{name}",
+            *(-(-n * percent // 100) for n in size),
+        )
+        for name, size in (("side", SETUP_SIDE), ("header", SETUP_HEADER))
+        for percent in SCALINGS
+    ),
     *((f"icon/icon-{size}.png", "icon", size, size) for size in ICON_SIZES),
     ("icon/tray-512.png", "icon-bold", 512, 512),
     ("square/square-512.png", "square", 512, 512),

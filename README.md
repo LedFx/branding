@@ -34,6 +34,8 @@ The names are those in `svg/`.
 | `banner` | <img src="preview/banner-on-light.png" height="96"> | <img src="preview/banner-on-dark.png" height="96"> | The same on a plate of its own, where only one picture is possible. |
 | `social` | <img src="preview/social-on-light.png" height="96"> | <img src="preview/social-on-dark.png" height="96"> | The picture for a shared link. |
 | `discord-banner` | <img src="preview/discord-banner-on-light.png" height="96"> | <img src="preview/discord-banner-on-dark.png" height="96"> | Behind the round logo, where the page adds that and the name itself. |
+| `setup-side` | <img src="preview/setup-side-on-light.png" height="96"> | <img src="preview/setup-side-on-dark.png" height="96"> | Beside the first and the last page of LedFx's setup for Windows. |
+| `setup-header` | <img src="preview/setup-header-on-light.png" height="96"> | <img src="preview/setup-header-on-dark.png" height="96"> | Beside the title of its other pages. |
 | `uninstall` | <img src="preview/uninstall-on-light.png" height="96"> | <img src="preview/uninstall-on-dark.png" height="96"> | The Windows uninstaller. |
 
 [`svg/animated.svg`](svg/animated.svg) is the animated logo: the rim turns while the FX is written.
@@ -50,6 +52,7 @@ other logo, no edge of a page.
 | A page or a document | `svg/icon.svg`, or `files/icon/icon-*.png` from 16 to 2048 pixels |
 | A README | `svg/wide-on-light.svg` and `svg/wide-on-dark.svg`, or `files/wide/banner.png` |
 | Windows | `files/windows/ledfx.ico` (16, 20, 24, 32, 40, 48, 64, 128, 256), for LedFx and its setup; `uninstall.ico` |
+| The pages of LedFx's setup for Windows | `files/windows/setup-side-*.png` (the first and the last page) and `setup-header-*.png` (the others), one for each scaling from 100 to 300 percent |
 | Mac | `files/mac/ledfx.icns` (16 to 1024); `menubarTemplate.png` with `@2x` and `@3x` for the menu bar |
 | A tray icon | `files/icon/tray-512.png` |
 | A web page's icon | `files/web/favicon.ico` (16, 32, 48) and `files/web/favicon.svg` |
