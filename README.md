@@ -153,6 +153,21 @@ in the same folders: the GIMP files `icon_source.xcf` and `banner.xcf`, the outl
 `logo_path.svg`, the pictures of the animation, and everything made from them. They are
 history, among them the old pastel banner. Do not use them for something new.
 
+## Using the logo
+
+You don't need to ask us if you want to show LedFx's logo:
+
+- to write or talk about LedFx, or to link to it
+- to say that your program or your device works with LedFx
+- on the pages of LedFx's own projects, whatever license they have
+
+You can use any size and file format. Please don't change anything else about it. Don't
+use it as the logo of something else, and don't make it look as if LedFx made or supports
+something that it didn't.
+
+The files are under the GPL-3.0, like LedFx. This section takes away nothing that the
+license allows.
+
 ## Who made it
 
 Matthew Bowley ([Mattallmighty](https://github.com/Mattallmighty)) designed and drew the logo, the ring, the banner and the
